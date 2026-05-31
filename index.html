@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyCast Weather</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌤️%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <div class="bg-base"></div>
+  <div class="bg-glow-top"></div>
+  <div class="bg-fade-bottom"></div>
+  <div class="stars" id="stars"></div>
+  <div class="moon-glow"></div>
+  <div class="moon"></div>
+  <div class="nebula nebula-purple"></div>
+  <div class="nebula nebula-indigo"></div>
+
+  <!-- App -->
+  <div class="app">
+    <header class="header">
+      <div class="pill">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s-7-7.58-7-12a7 7 0 1 1 14 0c0 4.42-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span id="city">San Francisco, CA</span>
+      </div>
+  <div id="lastUpdated" class="last-updated" style="color:rgba(199,210,254,.8);font-size:13px"></div>
+      <div class="search">
+        <svg class="icon search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
+        <input id="cityInput" type="search" placeholder="Search city..." />
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="main-col">
+        <!-- Hero -->
+        <div class="hero card">
+          <div class="hero-glow"></div>
+          <div class="hero-row">
+            <div>
+              <div class="meta">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span id="datetime">Tuesday, Apr 21 · 9:42 PM</span>
+              </div>
+              <h1 class="temp"><span id="temp">58</span><span class="deg">°</span></h1>
+              <p class="condition" id="condition">Clear Night</p>
+              <p class="sub" id="sub">Feels like 56° • H: 72° L: 58°</p>
+            </div>
+            <div class="hero-icon">
+              <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hourly strip -->
+        <div id="hourly" class="hourly-list-wrapper">
+          <!-- hourly cards injected here -->
+        </div>
+
+        <!-- Detail tiles -->
+        <div class="tiles">
+          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> UV Index</div><div class="tile-val" id="uv">0</div><div class="tile-sub">None</div></div>
+          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg> Wind</div><div class="tile-val" id="wind">8 mph</div><div class="tile-sub" id="wind-dir">SW</div></div>
+          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2.69 5.05 12.5a7 7 0 1 0 13.9 0L12 2.69z"/></svg> Humidity</div><div class="tile-val" id="humidity">64%</div><div class="tile-sub">Dew 52°</div></div>
+          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Visibility</div><div class="tile-val" id="visibility">10 mi</div><div class="tile-sub">Clear</div></div>
+          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Pressure</div><div class="tile-val" id="pressure">29.92</div><div class="tile-sub">Rising</div></div>
+        </div>
+
+        <div class="duo">
+          <div class="card duo-card">
+            <div>
+              <div class="duo-label">Sunrise</div>
+              <div class="duo-val" id="sunrise">6:42 AM</div>
+            </div>
+            <div class="divider"></div>
+            <div>
+              <div class="duo-label">Sunset</div>
+              <div class="duo-val" id="sunset">7:15 PM</div>
+            </div>
+          </div>
+          <div class="card duo-card">
+            <div>
+              <div class="duo-label">Air Quality</div>
+              <div class="duo-val" id="aqi">42 <span class="badge">Good</span></div>
+            </div>
+            <div class="aqi-ring">AQI</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="card forecast">
+        <div class="forecast-title">5-Day Forecast</div>
+        <ul id="forecast-list"></ul>
+      </aside>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
