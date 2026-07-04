@@ -1,102 +1,155 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SkyCast Weather</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌤️%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <!-- Background layers -->
-  <div class="bg-base"></div>
-  <div class="bg-glow-top"></div>
-  <div class="bg-fade-bottom"></div>
-  <div class="stars" id="stars"></div>
-  <div class="moon-glow"></div>
-  <div class="moon"></div>
-  <div class="nebula nebula-purple"></div>
-  <div class="nebula nebula-indigo"></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atmos Weather</title>
+    <meta
+      name="description"
+      content="A professional weather dashboard with live forecasts, hourly trends, and location search."
+    />
 
-  <!-- App -->
-  <div class="app">
-    <header class="header">
-      <div class="pill">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s-7-7.58-7-12a7 7 0 1 1 14 0c0 4.42-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span id="city">San Francisco, CA</span>
-      </div>
-  <div id="lastUpdated" class="last-updated" style="color:rgba(199,210,254,.8);font-size:13px"></div>
-      <div class="search">
-        <svg class="icon search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3-3"/></svg>
-        <input id="cityInput" type="search" placeholder="Search city..." />
-      </div>
-    </header>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='35%25' cy='30%25' r='55%25'%3E%3Cstop offset='0' stop-color='%23fff9c8'/%3E%3Cstop offset='0.18' stop-color='%23fff9c8'/%3E%3Cstop offset='0.19' stop-color='rgba(255%2C249%2C200%2C0)'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' cx='65%25' cy='65%25' r='55%25'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0.85'/%3E%3Cstop offset='0.26' stop-color='%23ffffff' stop-opacity='0.85'/%3E%3Cstop offset='0.27' stop-color='rgba(255%2C255%2C255%2C0)'/%3E%3C/radialGradient%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e88b8'/%3E%3Cstop offset='1' stop-color='%237ab35f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g3)'/%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g1)'/%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g2)'/%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='rgba(255%2C255%2C255%2C0.5)'/%3E%3C/svg%3E" />
+    <link
+      rel="apple-touch-icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='g1' cx='35%25' cy='30%25' r='55%25'%3E%3Cstop offset='0' stop-color='%23fff9c8'/%3E%3Cstop offset='0.18' stop-color='%23fff9c8'/%3E%3Cstop offset='0.19' stop-color='rgba(255%2C249%2C200%2C0)'/%3E%3C/radialGradient%3E%3CradialGradient id='g2' cx='65%25' cy='65%25' r='55%25'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0.85'/%3E%3Cstop offset='0.26' stop-color='%23ffffff' stop-opacity='0.85'/%3E%3Cstop offset='0.27' stop-color='rgba(255%2C255%2C255%2C0)'/%3E%3C/radialGradient%3E%3ClinearGradient id='g3' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231e88b8'/%3E%3Cstop offset='1' stop-color='%237ab35f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g3)'/%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g1)'/%3E%3Ccircle cx='50' cy='50' r='48' fill='url(%23g2)'/%3E%3Ccircle cx='50' cy='50' r='48' fill='none' stroke='rgba(255%2C255%2C255%2C0.5)'/%3E%3C/svg%3E" />
 
-    <div class="grid">
-      <div class="main-col">
-        <!-- Hero -->
-        <div class="hero card">
-          <div class="hero-glow"></div>
-          <div class="hero-row">
-            <div>
-              <div class="meta">
-                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                <span id="datetime">Tuesday, Apr 21 · 9:42 PM</span>
-              </div>
-              <h1 class="temp"><span id="temp">58</span><span class="deg">°</span></h1>
-              <p class="condition" id="condition">Clear Night</p>
-              <p class="sub" id="sub">Feels like 56° • H: 72° L: 58°</p>
-            </div>
-            <div class="hero-icon">
-              <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </div>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+    <main class="app-shell">
+      <section class="topbar" aria-label="Weather controls">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Atmos Weather</p>
+            <h1>Forecast console</h1>
           </div>
         </div>
 
-        <!-- Hourly strip -->
-        <div id="hourly" class="hourly-list-wrapper">
-          <!-- hourly cards injected here -->
-        </div>
+        <form class="search" id="searchForm" autocomplete="off">
+          <label class="sr-only" for="locationInput">Search city or place</label>
+          <input
+            id="locationInput"
+            type="search"
+            placeholder="Search city, airport, or place"
+            spellcheck="false"
+          />
+          <button type="submit" class="primary-button">Search</button>
+          <button type="button" class="icon-button" id="geoButton" aria-label="Use current location">
+            <span aria-hidden="true">⌖</span>
+          </button>
+        </form>
 
-        <!-- Detail tiles -->
-        <div class="tiles">
-          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg> UV Index</div><div class="tile-val" id="uv">0</div><div class="tile-sub">None</div></div>
-          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2M9.6 4.6A2 2 0 1 1 11 8H2M12.6 19.4A2 2 0 1 0 14 16H2"/></svg> Wind</div><div class="tile-val" id="wind">8 mph</div><div class="tile-sub" id="wind-dir">SW</div></div>
-          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><path d="M12 2.69 5.05 12.5a7 7 0 1 0 13.9 0L12 2.69z"/></svg> Humidity</div><div class="tile-val" id="humidity">64%</div><div class="tile-sub">Dew 52°</div></div>
-          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg> Visibility</div><div class="tile-val" id="visibility">10 mi</div><div class="tile-sub">Clear</div></div>
-          <div class="tile card"><div class="tile-head"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Pressure</div><div class="tile-val" id="pressure">29.92</div><div class="tile-sub">Rising</div></div>
+        <div class="segmented" aria-label="Temperature unit">
+          <button type="button" class="active" data-unit="c">°C</button>
+          <button type="button" data-unit="f">°F</button>
         </div>
+      </section>
 
-        <div class="duo">
-          <div class="card duo-card">
+      <section class="status-line" aria-live="polite">
+        <div id="statusMessage">Loading forecast...</div>
+        <div class="saved-locations" id="savedLocations" aria-label="Saved locations"></div>
+      </section>
+
+      <section class="dashboard">
+        <article class="current-panel">
+          <div class="current-meta">
             <div>
-              <div class="duo-label">Sunrise</div>
-              <div class="duo-val" id="sunrise">6:42 AM</div>
+              <p id="locationName" class="location-name">--</p>
+              <p id="localTime" class="local-time">--</p>
             </div>
-            <div class="divider"></div>
-            <div>
-              <div class="duo-label">Sunset</div>
-              <div class="duo-val" id="sunset">7:15 PM</div>
+            <div class="condition-chip">
+              <span id="conditionIcon" class="weather-icon sun" aria-hidden="true"></span>
+              <span id="conditionText">--</span>
             </div>
           </div>
-          <div class="card duo-card">
+
+          <div class="temperature-row">
             <div>
-              <div class="duo-label">Air Quality</div>
-              <div class="duo-val" id="aqi">42 <span class="badge">Good</span></div>
+              <p id="currentTemp" class="current-temp">--°</p>
+              <p id="feelsLike" class="feels-like">Feels like --°</p>
             </div>
-            <div class="aqi-ring">AQI</div>
+            <div class="mini-stack">
+              <span id="highLow">H --° / L --°</span>
+              <span id="precipSummary">Rain --%</span>
+              <span id="windSummary">Wind --</span>
+            </div>
           </div>
-        </div>
+
+          <div class="scene-caption">
+            <span id="sceneLabel">Live sky model</span>
+            <span id="dataSource">Open-Meteo forecast</span>
+          </div>
+        </article>
+
+        <article class="map-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Local field</p>
+              <h2>Wind & cloud layer</h2>
+            </div>
+            <span id="coordinates">--</span>
+          </div>
+          <div class="field-visual" aria-hidden="true">
+            <div class="wind-grid"></div>
+            <div class="wind-pointer" id="windPointer"></div>
+            <div class="cloud-core" id="cloudCore"></div>
+          </div>
+          <div class="field-legend">
+            <span>Clear</span>
+            <span>Cloud cover</span>
+            <span>Gusts</span>
+          </div>
+        </article>
+
+        <article class="chart-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Next 24 hours</p>
+              <h2>Temperature trend</h2>
+            </div>
+            <span id="chartRange">--</span>
+          </div>
+          <canvas id="hourlyChart" height="220" aria-label="Hourly temperature chart"></canvas>
+          <div class="hour-strip" id="hourStrip"></div>
+        </article>
+
+        <article class="metrics-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Conditions</p>
+              <h2>At a glance</h2>
+            </div>
+          </div>
+          <div class="metric-grid" id="metricGrid"></div>
+        </article>
+
+        <article class="daily-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">7 day outlook</p>
+              <h2>Daily forecast</h2>
+            </div>
+          </div>
+          <div class="daily-list" id="dailyList"></div>
+        </article>
+      </section>
+    </main>
+
+    <template id="metricTemplate">
+      <div class="metric">
+        <span class="metric-label"></span>
+        <strong class="metric-value"></strong>
+        <span class="metric-note"></span>
       </div>
+    </template>
 
-      <!-- Sidebar -->
-      <aside class="card forecast">
-        <div class="forecast-title">5-Day Forecast</div>
-        <ul id="forecast-list"></ul>
-      </aside>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-</body>
+    <script src="./script.js" defer></script>
+  </body>
 </html>
